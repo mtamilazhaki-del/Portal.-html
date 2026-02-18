@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced Job Portal</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#eef2f7;
+}
+
+header{
+    background:#002b5c;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+nav{
+    background:#004080;
+    text-align:center;
+    padding:12px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:15px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:yellow;
+}
+
+section{
+    display:none;
+    padding:30px;
+}
+
+.active{
+    display:block;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    margin:20px 0;
+    border-radius:10px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.2);
+}
+
+input, select, textarea{
+    width:100%;
+    padding:8px;
+    margin:8px 0;
+}
+
+button{
+    padding:10px 20px;
+    background:#004080;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#002b5c;
+}
+
+.success{
+    color:green;
+    font-weight:bold;
+}
+
+.portal-img{
+    width:100%;
+    max-width:400px;
+    display:block;
+    margin:15px auto;
+    border-radius:10px;
+}
+
+footer{
+    background:#002b5c;
+    color:white;
+    text-align:center;
+    padding:10px;
+}
+</style>
+
+<script>
+function showPage(id){
+    var pages=document.querySelectorAll("section");
+    pages.forEach(function(p){
+        p.classList.remove("active");
+    });
+    document.getElementById(id).classList.add("active");
+}
+
+function applyJob(){
+    var name=document.getElementById("name").value;
+    var email=document.getElementById("email").value;
+
+    if(name=="" || email==""){
+        alert("Please fill all required fields!");
+        return false;
+    }
+
+    document.getElementById("msg").innerHTML="Application Submitted Successfully!";
+    return false;
+}
+
+function loginUser(){
+    var user=document.getElementById("user").value;
+    var pass=document.getElementById("pass").value;
+
+    if(user=="admin" && pass=="1234"){
+        alert("Login Successful!");
+    } else{
+        alert("Invalid Login!");
+    }
+    return false;
+}
+
+function searchJob(){
+    var input=document.getElementById("search").value.toLowerCase();
+    var jobs=document.querySelectorAll(".job");
+
+    jobs.forEach(function(job){
+        if(job.innerText.toLowerCase().includes(input)){
+            job.style.display="block";
+        } else{
+            job.style.display="none";
+        }
+    });
+}
+
+function sendMessage(){
+    var name=document.getElementById("cname").value;
+    var email=document.getElementById("cemail").value;
+    var message=document.getElementById("cmessage").value;
+
+    if(name=="" || email=="" || message==""){
+        alert("Please fill all required fields!");
+        return false;
+    }
+
+    document.getElementById("contactMsg").innerHTML="Message Sent Successfully!";
+    return false;
+}
+</script>
+
+</head>
+
+<body onload="showPage('home')">
+
+<header>
+<h1>Professional Job Portal</h1>
+<p>Find Your Dream Career Today</p>
+</header>
+
+<nav>
+<a href="#" onclick="showPage('home')">Home</a>
+<a href="#" onclick="showPage('jobs')">Jobs</a>
+<a href="#" onclick="showPage('apply')">Apply</a>
+<a href="#" onclick="showPage('login')">Login</a>
+<a href="#" onclick="showPage('contact')">Contact</a>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+<div class="box">
+<h2>Welcome</h2>
+<img src="https://images.unsplash.com/photo-1521791136064-7986c2920216" class="portal-img">
+<p>This portal connects job seekers with top companies.</p>
+<ul>
+<li>Search Jobs</li>
+<li>Apply Online</li>
+<li>Company Details</li>
+<li>Career Guidance</li>
+</ul>
+</div>
+</section>
+
+<!-- JOB LIST -->
+<section id="jobs">
+<div class="box">
+<h2>Job Listings</h2>
+<img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df" class="portal-img">
+
+<input type="text" id="search" placeholder="Search Job..." onkeyup="searchJob()">
+
+<div class="job">
+<h3>Software Developer</h3>
+<p>Location: Chennai | Salary: ₹40,000</p>
+</div>
+
+<div class="job">
+<h3>Web Designer</h3>
+<p>Location: Bangalore | Salary: ₹30,000</p>
+</div>
+
+<div class="job">
+<h3>Data Analyst</h3>
+<p>Location: Hyderabad | Salary: ₹45,000</p>
+</div>
+
+<div class="job">
+<h3>HR Executive</h3>
+<p>Location: Mumbai | Salary: ₹25,000</p>
+</div>
+
+</div>
+</section>
+
+<!-- APPLY -->
+<section id="apply">
+<div class="box">
+<h2>Apply for Job</h2>
+<img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7" class="portal-img">
+
+<form onsubmit="return applyJob()">
+<label>Full Name *</label>
+<input type="text" id="name">
+
+<label>Email *</label>
+<input type="email" id="email">
+
+<label>Phone</label>
+<input type="tel">
+
+<label>Select Job</label>
+<select>
+<option>Software Developer</option>
+<option>Web Designer</option>
+<option>Data Analyst</option>
+<option>HR Executive</option>
+</select>
+
+<label>Upload Resume</label>
+<input type="file">
+
+<button type="submit">Submit</button>
+<p id="msg" class="success"></p>
+</form>
+
+</div>
+</section>
+
+<!-- LOGIN -->
+<section id="login">
+<div class="box">
+<h2>User Login</h2>
+<img src="https://images.unsplash.com/photo-1508780709619-79562169bc64" class="portal-img">
+
+<form onsubmit="return loginUser()">
+<label>Username</label>
+<input type="text" id="cname">
+
+<label>Password</label>
+<input type="password" id="pass">
+
+<button type="submit">Login</button>
+</form>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="box">
+<h2>Contact Us</h2>
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3" class="portal-img">
+
+<form onsubmit="return sendMessage()">
+<label>Full Name *</label>
+<input type="text" id="cname">
+
+<label>Email *</label>
+<input type="email" id="mtamilazhaki@gmail.com">
+
+<label>Subject</label>
+<input type="text">
+
+<label>Message *</label>
+<textarea rows="4" id="cmessage"></textarea>
+
+<button type="submit">Send Message</button>
+<p id="contactMsg" class="success"></p>
+</form>
+
+</div>
+</section>
+
+<footer>
+<p>© 2026 Advanced Job Portal | HTML, CSS & JavaScript</p>
+</footer>
+
+</body>
+</html>
